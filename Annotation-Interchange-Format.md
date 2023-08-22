@@ -1,0 +1,187 @@
+This page describes a draft JSON format for passing data between [[Annotation Modules]] which do not have a more appropriate format in common between them.
+
+## Example
+
+```json
+{
+  "type": "sentence",
+  "id": "s0001",
+  "layers": {
+    "audioSegmentation": {
+      "startTime": 1007,
+      "endTime": 7054,
+      "_validated": true
+    },
+    "transcription": {
+      "text": "ðɪs ɪz æn ɛksæmpl",
+      "_validated": true
+    }
+    "text-norm": {
+      "text": "This is an example.",
+      "_validated": true
+    }
+  },
+  "units": [
+    {
+      "type": "word",
+      "id": "s0001w001",
+      "layers": {
+        "text-norm": {
+          "text": "This",
+          "_validated": true
+        },
+        "morphology": {
+          "lemma": "this",
+          "_choices": [
+            {
+              "UPOS": "DET",
+              "apertium-pos": "det",
+              "apertium-tags": "<dem><sg>",
+              "PronType": "Dem",
+              "Number": "Sing"
+            },
+            {
+              "UPOS": "PRON",
+              "apertium-pos": "prn",
+              "apertium-tags": "<dem><mf><sg>",
+              "PronType": "Dem",
+              "Gender": ["Masc", "Fem"],
+              "Number": "Sing"
+            },
+            {
+              "UPOS": "PRON",
+              "apertium-pos": "prn",
+              "apertium-tags": "<rel><an><mf><sp>",
+              "PronType": "Rel",
+              "Number": ["Sing", "Plur"],
+              "Gender": ["Masc", "Fem"],
+              "Animacy": ["Anim", "Inan"]
+            }
+          ],
+          "_validated": false
+        },
+      }
+    },
+    {
+      "type": "word",
+      "id": "s0001w002",
+      "layers": {
+        "text-norm": {
+          "text": "is",
+          "_validated": true
+        },
+        "morphology": {
+          "lemma": "be",
+          "UPOS": "AUX",
+          "apertium-pos": "vbser",
+          "apertium-tags": "<pres><p3><sg>",
+          "Tense": "Pres",
+          "Person": "3",
+          "Number": "Sing",
+          "_validated": false
+        }
+      }
+    },
+    {
+      "type": "word",
+      "id": "s0001w003",
+      "layers": {
+        "text-norm": {
+          "text": "an",
+          "_validated": true
+        },
+        "morphology": {
+          "lemma": "a",
+          "apertium-pos": "det",
+          "apertium-tags": "<ind><sg>",
+          "UPOS": "DET",
+          "PronType": "Ind",
+          "Number": "Sing",
+          "_validated": false
+        }
+      }
+    },
+    {
+      "type": "word",
+      "id": "s0001w004",
+      "layers": {
+        "text-norm": {
+          "text": "example",
+          "SpaceAfter": false,
+          "_validated": true
+        },
+        "morphology": {
+          "lemma": "example",
+          "apertium-pos": "n",
+          "apertium-tags": "<sg>",
+          "UPOS": "NOUN",
+          "Number": "Sing",
+          "_validated": false
+        }
+      }
+    },
+    {
+      "type": "word",
+      "id": "s0001w005",
+      "layers": {
+        "text-norm": {
+          "text": ".",
+          "_validated": true
+        },
+        "morphology": {
+          "lemma": ".",
+          "UPOS": "PUNCT",
+          "apertium-pos": "sent",
+          "_validated": false
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "type": "phrase",
+      "id": "s0001c001",
+      "components": ["s0001w003", "s0001w004"],
+      "layers": {
+        "constituency": {
+          "phraseType": "NP",
+          "Definite": "Ind",
+          "head": "s0001w004",
+          "_validated": true
+        },
+        "coreference": {
+          "entity": "e107",
+          "_validated": false
+        }
+      }
+    }
+  ]
+}
+```
+
+## Object Types
+
+### Linguistic Unit
+
+| Key | Values | Notes |
+| --- | ------ | ----- |
+| `"type"` | `"sentence"`, `"word"`, `"morpheme"`, `"phrase"`, etc. | A standardized (though in principle extensible) identifier of what type of linguistic unit this is |
+| `"id"` | any string | A unique identifier for this unit |
+| `"layers"` | object | The keys are annotation layer identifiers and the values are feature sets |
+| `"units"` | array of linguistic units | Sequential sub-units of this unit, such as words in a sentence or morphemes in a word |
+| `"groups"` | array of linguistic units | Sub-units of this unit which are composed of collections of other sub-units, such as phrases, clauses, coreference spans, or multi-word tokens |
+| `"components"` | array of ids | The ids of the units which comprise this one. This is required for units which appear in `"groups"`. |
+
+### Feature Set
+
+All keys not starting with an underscore are the names of features defined by this annotation layer. If the value of a feature is an array, then an [[Annotation Module]] has returned multiple options to be selected between.
+
+| Key | Values | Notes |
+| --- | ------ | ----- |
+| `"_validated"` | bool | Whether this set of features has been verified by a human annotator |
+| `"_choices"` | array of feature sets | In cases of ambiguity where the values of multiple features depend on each other |
+
+# Questions
+- How can we represent tokenization ambiguities?
+- Should option lists have standardized support for probabilities?
+- Should the `"feature": ["value1", "value2"]` syntax be changed to allow for cases where a list of values is the correct datatype?
