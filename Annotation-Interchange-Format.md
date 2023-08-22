@@ -174,7 +174,7 @@ This page describes a draft JSON format for passing data between [[Annotation Mo
 
 ### Feature Set
 
-All keys not starting with an underscore are the names of features defined by this annotation layer. If the value of a feature is an array, then an [[Annotation Module]] has returned multiple options to be selected between.
+All keys not starting with an underscore are the names of features defined by this annotation layer. If the value of a feature is an array, then an [[Annotation Module|Annotation Modules]] has returned multiple options to be selected between.
 
 | Key | Values | Notes |
 | --- | ------ | ----- |
