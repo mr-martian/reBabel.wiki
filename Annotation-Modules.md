@@ -5,6 +5,7 @@ An annotation module is a program which receives one or more [[Annotation Layers
 ```json
 {
   "name": "apertium-grc-morph",
+  "inputType": "word",
   "requiredInputs": ["text-norm"],
   "optionalInputs": [],
   "outputs": ["morph-feats", "morph-breakdown"],
