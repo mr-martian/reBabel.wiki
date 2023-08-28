@@ -1,5 +1,7 @@
 This page describes a draft JSON format for passing data between [[Annotation Modules]] which do not have a more appropriate format in common between them.
 
+A custom format is necessary because existing formats for representing annotation data are either not extensible or are not able to store ambiguous values (which are necessary for storing suggestions from [[Annotation Modules]]).
+
 ## Example
 
 ```json
