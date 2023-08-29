@@ -17,7 +17,7 @@ A custom format is necessary because existing formats for representing annotatio
     "transcription": {
       "text": "ðɪs ɪz æn ɛksæmpl",
       "_validated": true
-    }
+    },
     "text-norm": {
       "text": "This is an example.",
       "_validated": true
@@ -40,24 +40,33 @@ A custom format is necessary because existing formats for representing annotatio
               "apertium-pos": "det",
               "apertium-tags": "<dem><sg>",
               "PronType": "Dem",
-              "Number": "Sing"
+              "Number": "Sing",
+              "_probability": 0.01
             },
             {
               "UPOS": "PRON",
               "apertium-pos": "prn",
               "apertium-tags": "<dem><mf><sg>",
               "PronType": "Dem",
-              "Gender": ["Masc", "Fem"],
-              "Number": "Sing"
+              "Number": "Sing",
+              "_probability": 0.93
             },
             {
               "UPOS": "PRON",
               "apertium-pos": "prn",
               "apertium-tags": "<rel><an><mf><sp>",
               "PronType": "Rel",
-              "Number": ["Sing", "Plur"],
-              "Gender": ["Masc", "Fem"],
-              "Animacy": ["Anim", "Inan"]
+              "Number": [
+                {
+                  "_value": "Sing",
+                  "_probability": 0.82
+                },
+                {
+                  "_value": "Plur",
+                  "_probability": 0.18
+                }
+              ],
+              "_probability": 0.06
             }
           ],
           "_validated": false
@@ -176,7 +185,7 @@ A custom format is necessary because existing formats for representing annotatio
 
 ### Feature Set
 
-All keys not starting with an underscore are the names of features defined by this annotation layer. If the value of a feature is an array, then an [[Annotation Module|Annotation Modules]] has returned multiple options to be selected between.
+All keys not starting with an underscore are the names of features defined by this annotation layer. If the value of a feature is an array, then an [[Annotation Module|Annotation Modules]] has returned multiple options to be selected between. The values of this array can either be strings, if the options are unweighted, or objects of the form `{"_value": "Singular", "_probability": 0.27}`.
 
 | Key | Values | Notes |
 | --- | ------ | ----- |
@@ -185,8 +194,9 @@ All keys not starting with an underscore are the names of features defined by th
 
 # Questions
 - How can we represent tokenization ambiguities?
-- Should option lists have standardized support for probabilities?
-- Should the `"feature": ["value1", "value2"]` syntax be changed to allow for cases where a list of values is the correct datatype?
+  - something similar to `"_choices"`?
+  - maybe only have certain tiers (configurable) that get suggested when the tokenization is unverified?
+- Should the `"feature": ["value1", "value2"]` syntax be changed to allow for cases where a list of values is the correct datatype? (enhanced dependencies)
 - Should feature bundles have a value to specify who validated them?
 - Should validation status be per-feature rather than per-group to support partial validation?
 - Should there be tracking of revisions or should that be done with something like git?
