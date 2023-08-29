@@ -187,3 +187,7 @@ All keys not starting with an underscore are the names of features defined by th
 - How can we represent tokenization ambiguities?
 - Should option lists have standardized support for probabilities?
 - Should the `"feature": ["value1", "value2"]` syntax be changed to allow for cases where a list of values is the correct datatype?
+- Should feature bundles have a value to specify who validated them?
+- Should validation status be per-feature rather than per-group to support partial validation?
+- Should there be tracking of revisions or should that be done with something like git?
+- Is it more important for the representation to be uniform or compact? (like, specifying validation status on the largest subset possible to avoid repetition vs having it in the same place always)
