@@ -192,6 +192,112 @@ All keys not starting with an underscore are the names of features defined by th
 | `"_validated"` | bool | Whether this set of features has been verified by a human annotator |
 | `"_choices"` | array of feature sets | In cases of ambiguity where the values of multiple features depend on each other |
 
+```json
+{
+  "lemma": "this",
+  "_choices": [
+    {
+      "UPOS": "DET",
+      "PronType": "Dem",
+      "Number": "Sing",
+      "_probability": 0.01
+    },
+    {
+      "UPOS": "PRON",
+      "PronType": "Dem",
+      "Number": "Sing",
+      "_probability": 0.93
+    },
+    {
+      "UPOS": "PRON",
+      "PronType": "Rel",
+      "Number": [
+        {
+          "_value": "Sing",
+          "_probability": 0.82
+        },
+        {
+          "_value": "Plur",
+          "_probability": 0.18
+        }
+      ],
+      "_probability": 0.06
+    }
+  ],
+  "_validated": false
+}
+```
+
+### Feature Set (Alternate)
+
+We could instead not attempt to record the relationships between suggested features and let that instead be taken care of by immediately sending selections to the appropriate annotation modules and updating the suggestions.
+
+Each key in the feature set would have for a value an array containing the edit history of that feature. The objects in the array would have the following structure:
+
+| Key | Values | Notes |
+| --- | ------ | ----- |
+| `"user"` | string | The identifier of the annotator who set/validated this feature or `null` if it is a suggestion |
+| `"value"` | string | The selected value - conflicts with `"choices"` |
+| `"date"` | a timestamp (format TBD) | When this value was set |
+| `"choices"` | array of objects | The suggested values. Each object in the array has the keys `"value"` (a string) and `"probability"` (a float) - conflicts with `"value"` |
+
+```json
+{
+  "lemma": [
+    {
+      "value": "this",
+      "user": "daniel",
+      "date": "2023-09-01 10:32:57"
+    },
+  ],
+  "UPOS": [
+    {
+      "user": null,
+      "choices": [
+        {
+          "value": "DET",
+          "probability": 0.01
+        },
+        {
+          "value": "PRON",
+          "probability": 0.99
+        }
+      ]
+    }
+  ],
+  "PronType": [
+    {
+      "user": null,
+      "choices": [
+        {
+          "value": "Dem",
+          "probability": 0.94
+        },
+        {
+          "value": "Rel",
+          "probability": 0.06
+        }
+      ]
+    }
+  ],
+  "Number": [
+    {
+      "user": null,
+      "choices": [
+        {
+          "value": "Sing",
+          "probability": 0.99
+        },
+        {
+          "value": "Plur",
+          "probability": 0.01
+        }
+      ]
+    }
+  ]
+}
+```
+
 # Questions
 - How can we represent tokenization ambiguities?
   - something similar to `"_choices"`?
