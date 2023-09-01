@@ -201,3 +201,4 @@ All keys not starting with an underscore are the names of features defined by th
 - Should validation status be per-feature rather than per-group to support partial validation?
 - Should there be tracking of revisions or should that be done with something like git?
 - Is it more important for the representation to be uniform or compact? (like, specifying validation status on the largest subset possible to avoid repetition vs having it in the same place always)
+- Would it be worth the simplification to simply not represent the relationships between suggested features?
