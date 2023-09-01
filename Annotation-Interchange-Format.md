@@ -202,3 +202,5 @@ All keys not starting with an underscore are the names of features defined by th
 - Should there be tracking of revisions or should that be done with something like git?
 - Is it more important for the representation to be uniform or compact? (like, specifying validation status on the largest subset possible to avoid repetition vs having it in the same place always)
 - Would it be worth the simplification to simply not represent the relationships between suggested features?
+- Should units additionally have `"links"` or `"arcs"` for annotations that are pairs of nodes (like dependency edges)?
+  - This would eliminate the only case I'm aware of that requires multiple values in a single annotation (UD enhanced deps)
