@@ -298,3 +298,4 @@ In the reduced form, deleted units are excluded and feature sets are direct key-
 - Should units additionally have `"links"` or `"arcs"` for annotations that are pairs of nodes (like dependency edges)?
   - This would eliminate the only case I'm aware of that requires multiple values in a single annotation (UD enhanced deps)
   - but `"groups"` and identifier fields together cover this, I think
+- Note: We could add something like `"subunits"` and way for a unit to be a reference to one somewhere else so that tokenization ambiguities don't resulting in duplicating child units, but tokenization is generally one of the first things to be decided on, so this would probably introduce far too much complexity for the amount of space it would save.
