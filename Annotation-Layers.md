@@ -8,6 +8,8 @@ Unit: all
 |---------|------|-------|
 | `active` | `bool` | The unit has been confirmed as part of the text (as opposed to suggested or deleted) |
 | `parent` | `ident` | The primary parent of this unit (not applicable to top-level units like documents or lexicon entries) |
+| `next` | `ident` | Next unit (for types which are ordered and navigable) |
+| `previous` | `ident` | Previous unit (for types which are ordered and navigable) |
 
 This tier is for tracking the edit history of the unit as a whole.
 
