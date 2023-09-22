@@ -58,7 +58,7 @@ For the output of this endpoint, see [[Annotation Interchange Format]].
 | `project` | `str` | project ID |
 | `item` | `int` | unit being updated |
 | `features` | (see below) | list of feature updates |
-| `user' | `str` | username of the person confirming these features |
+| `user` | `str` | username of the person confirming these features |
 | `confidence` | `int` | confidence score for these features |
 
 | Output Key | Type | Notes |
