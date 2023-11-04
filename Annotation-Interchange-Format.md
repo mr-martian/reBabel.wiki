@@ -237,10 +237,6 @@ A custom format is necessary because existing formats for representing annotatio
 | `"groups"` | array of linguistic units | Sub-units of this unit which are composed of collections of other sub-units, such as phrases, clauses, coreference spans, or multi-word tokens |
 | `"components"` | array of ids | The ids of the units which comprise this one. This is required for units which appear in `"groups"`. |
 | `"conflicts"` | array of arrays of conflict specifiers | Sets of suggested annotations which cannot be chosen together |
-| `"start"`, `"end"` | integers | Range of text or audio which a unit corresponds to. Overlapping units are implicitly included in `"conflicts"` unless they specify `"index"`. |
-| `"index"` | integer | Key for ordering units with the same `"start"` and `"end"` (such as when multiple elided nodes occur at the same point) |
-| `"added"`, `"removed"` | dates | When this unit was created or deleted |
-| `"added_by"`, `"removed_by"` | usernames | Who created or deleted this unit |
 
 ### Feature Set
 
